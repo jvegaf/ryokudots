@@ -1,0 +1,235 @@
+onboarding = false
+
+[theme]
+name = "one-dark"
+
+[theme.custom]
+panel_bg = "#000000"
+surface0 = "#241822"
+surface1 = "#342230"
+surface_dim = "#20161E"
+overlay0 = "#B99AA9"
+overlay1 = "#D7A0B8"
+text = "#F6EFF3"
+subtext0 = "#A78E9B"
+accent = "#F095C8"
+mauve = "#FFB1DD"
+green = "#B4E7C7"
+yellow = "#E0C27A"
+red = "#FF718F"
+blue = "#A9C7EE"
+teal = "#C4DAF6"
+peach = "#F2B86D"
+
+
+# [update]
+# channel = "preview"
+# version_check = true
+# manifest_check = true
+
+[keys]
+# Prefix key to enter prefix mode (default: "ctrl+b")
+# Examples: "ctrl+b", "f12", "esc", "-"
+# Action bindings use explicit syntax: "prefix+n" requires the prefix;
+# "ctrl+alt+n" is a direct terminal-mode shortcut.
+# Accepted key syntax: plain keys, ctrl/shift/alt/cmd/super modifiers, and special keys like enter/tab/esc/left/right/up/down.
+# Named punctuation such as minus, comma, ampersand, plus, and backtick is also accepted.
+# Most reliable direct bindings are ctrl+letter, function keys, and explicit modified chords.
+# alt+..., cmd/super, and punctuation-with-modifiers may depend on your terminal/tmux setup.
+prefix = "ctrl+a"
+
+# Prefix-mode actions
+# help = "prefix+?"
+# settings = "prefix+s"
+# detach = "prefix+q"
+# reload_config = "prefix+shift+r"
+# open_notification_target = "prefix+o"
+# workspace_picker = "prefix+w"
+# goto = "prefix+g"
+# new_workspace = "prefix+shift+n"
+# new_worktree = "prefix+shift+g"
+# open_worktree = ""    # optional, unset by default
+# remove_worktree = ""  # optional, unset by default; opens confirmation
+# rename_workspace = "prefix+shift+w"
+# close_workspace = "prefix+shift+d"
+# previous_workspace = "" # optional, unset by default
+# next_workspace = ""     # optional, unset by default
+# previous_agent = ""     # optional, unset by default
+# next_agent = ""         # optional, unset by default
+focus_agent = "prefix+1..9" # optional indexed binding, e.g. "prefix+alt+1..9"
+# remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
+new_tab = "prefix+c"
+# rename_tab = "prefix+shift+t"
+# previous_tab = "prefix+p"
+next_tab = "prefix+n"
+# move_tab_previous = ""   # optional, e.g. "alt+shift+left" moves the tab toward the front
+# move_tab_next = ""       # optional, e.g. "alt+shift+right" moves the tab toward the back
+# switch_tab = "prefix+1..9"
+# switch_workspace = ""   # optional indexed binding, e.g. "prefix+shift+1..9"
+# close_tab = "prefix+shift+x"
+# rename_pane = "prefix+shift+p"
+# edit_scrollback = "prefix+e"
+# Disable herdr's default pane navigation so Ctrl+hjkl pass through to tmux/neovim
+# where smart-splits handles seamless navigation across neovim/tmux/herdr boundaries
+# focus_pane_left = "Ctrl+h"
+# focus_pane_down = "Ctrl+j"
+# focus_pane_up = "Ctrl+k"
+# focus_pane_right = "Ctrl+l"
+focus_pane_left = ""
+focus_pane_down = ""
+focus_pane_up = ""
+focus_pane_right = ""
+# cycle_pane_next = "prefix+tab"
+# cycle_pane_previous = "prefix+shift+tab"
+# last_pane = ""          # optional, unset by default; bind e.g. "prefix+tab" for global back-and-forth
+split_vertical = "prefix+."
+split_horizontal = "prefix+minus"
+# close_pane = "prefix+x"
+# zoom = "prefix+z"       # legacy alias: fullscreen
+# resize_mode = "prefix+r"
+resize_pane_left = "Ctrl+left"   # optional, e.g. "ctrl+shift+alt+left" resizes without entering resize mode
+resize_pane_down = "Ctrl+down"   # optional, e.g. "ctrl+shift+alt+down"
+resize_pane_up = "Ctrl+up"       # optional, e.g. "ctrl+shift+alt+up"
+resize_pane_right = "Ctrl+right" # optional, e.g. "ctrl+shift+alt+right"
+# toggle_sidebar = "prefix+b"
+
+# Navigate-mode movement. These local shortcuts win while navigate mode is open.
+# They are independent from focus_pane_*. Do not include prefix+, esc, enter, tab, or 1..9 here.
+# navigate_workspace_up = "up"
+# navigate_workspace_down = "down"
+# Disable navigate-mode pane keys (h/j/k/l) to avoid any conflict
+navigate_pane_left = ""
+navigate_pane_down = ""
+navigate_pane_up = ""
+navigate_pane_right = ""
+
+# El navegador nativo se queda donde estaba.
+goto = "ctrl+p"
+
+# Worktrees: varias ramas del mismo repo abiertas a la vez, cada una como su
+# propio espacio en el sidebar. new_worktree ya venia por defecto; open y
+# remove venian sin asignar, asi que se activan aqui.
+# new_worktree = "prefix+shift+g"  # crear rama nueva y abrirla como espacio
+open_worktree = "prefix+alt+g" # abrir un worktree que ya existe
+# remove_worktree = "prefix+alt+d" # quitar el checkout (pide confirmacion)
+
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.left"
+description = "navigate left (neovim/herdr)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.down"
+description = "navigate down (neovim/herdr)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.up"
+description = "navigate up (neovim/herdr)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.right"
+description = "navigate right (neovim/herdr)"
+
+
+[[keys.command]]
+key = "prefix+alt+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
+
+
+# nvim en la carpeta del pane enfocado o, si es un pane de Claude, en la del
+# proyecto que esta editando (ver el script). "pane" abre un pane temporal que
+# se cierra al salir de nvim.
+[[keys.command]]
+key = "prefix+shift+e"
+type = "pane"
+description = "nvim en el proyecto"
+command = 'node "$XDG_CONFIG_DIR/herdr/scripts/nvim-here.mjs"'
+
+[[keys.command]] # lazygit: open in a split
+key = "prefix+shift+g"
+type = "plugin_action"
+command = "herdr-lazygit.open"
+
+[[keys.command]] # lazygit: open in its own tab
+key = "prefix+shift+l"
+type = "plugin_action"
+command = "herdr-lazygit.open-tab"
+
+[[keys.command]]
+key = "ctrl+space"                # or "ctrl+space" for a direct, prefix-free leader
+type = "plugin_action"
+command = "pradyb.which-key.open"
+description = "which-key"
+
+# [worktrees]
+# # Donde se crean los checkouts de las ramas. Por defecto ~/.herdr/worktrees;
+# # se deja explicito para saber donde buscarlos.
+# directory = "~/.herdr/worktrees"
+
+[ui]
+copy_on_select = true
+# accent = "#f38ba8"
+show_agent_labels_on_pane_borders = true
+status_indicators = "symbols"
+[ui.toast]
+delivery = "system"
+
+[ui.sound]
+enabled = true
+
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [
+    "state_icon",
+    "machine",
+    "workspace",
+    "tab",
+  ],
+  [
+    "agent",
+    '$summary',
+    '$summary2',
+  ],
+]
+
+[experimental]
+pane_history = true
+
+# BEGIN herdr-gentle-agents (managed; do not edit)
+# Sidebar override owned by herdr-gentle-agents: two pi-only rows —
+# row 1 native state_icon + workspace + agent, row 2 state word + changes.
+# The parent [ui.sidebar.agents] table is user-owned and never touched here.
+[ui.sidebar.agents.rows_by_agent]
+pi = [
+  [
+    "state_icon",
+    "workspace",
+    "agent",
+  ],
+  [
+    { token = "$gentle_title_working", fg = "#f9e2af" },
+    { token = "$gentle_title_orchestrating", fg = "#f5c2e7" },
+    { token = "$gentle_title_explorer", fg = "#89b4fa" },
+    { token = "$gentle_title_worker", fg = "#f9e2af" },
+    { token = "$gentle_title_verify", fg = "#94e2d5" },
+    { token = "$gentle_title_judge", fg = "#cba6f7" },
+    { token = "$gentle_title_ask", fg = "#fab387" },
+    { token = "$gentle_title_review", fg = "#89b4fa" },
+    { token = "$gentle_title_error", fg = "#f38ba8" },
+    { token = "$gentle_title_done", fg = "#a6e3a1" },
+    { token = "$gentle_title_idle", fg = "#7c7f93" },
+    { token = "$gentle_changes_added", fg = "#a6e3a1" },
+    { token = "$gentle_changes_deleted", fg = "#f38ba8" },
+  ],
+]
+# END herdr-gentle-agents

@@ -1,0 +1,384 @@
+[
+  {
+    "plugin_id": "herdr-gentle-shell",
+    "name": "Herdr Gentle Shell",
+    "version": "2.2.0",
+    "min_herdr_version": "0.9.4",
+    "description": "Herdr sidebar states for Pi + Gentle Shell agents: oldest running role (explorer, worker, verify, judge) with total count in parentheses only when above one, ask, review, blocked, done, idle, plus exact +N/-N SessionChanges segments.",
+    "manifest_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-gentle-shell-1ac7b4ec92f6/2167240-0/checkout/herdr-plugin/herdr-plugin.toml",
+    "plugin_root": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-gentle-shell-1ac7b4ec92f6/2167240-0/checkout/herdr-plugin",
+    "enabled": true,
+    "platforms": [
+      "linux"
+    ],
+    "startup": [
+      {
+        "command": [
+          "node",
+          "bin/gentle-status.js"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "configure",
+        "title": "Configure: install the pi-only sidebar override",
+        "description": "Append (or repair) the managed pi-only [ui.sidebar.agents.rows_by_agent] override (gentle_title_* + exact +N/-N SessionChanges segments) without touching the user [ui.sidebar.agents] table, then reload.",
+        "platforms": [
+          "linux"
+        ],
+        "command": [
+          "node",
+          "bin/configure.js",
+          "--apply",
+          "--reload"
+        ]
+      },
+      {
+        "id": "doctor",
+        "title": "Diagnose: read-only daemon/token/sidebar checks",
+        "description": "Read-only supervision diagnostics: daemon pidfile liveness, producer/token freshness from one agent snapshot, managed sidebar marker scan. Never writes state.",
+        "platforms": [
+          "linux"
+        ],
+        "command": [
+          "node",
+          "bin/gentle-doctor.js"
+        ]
+      },
+      {
+        "id": "unconfigure",
+        "title": "Configure: remove the pi-only sidebar override",
+        "description": "Remove the managed pi-only sidebar override and reload; the user [ui.sidebar.agents] table is left intact. Run before uninstalling.",
+        "platforms": [
+          "linux"
+        ],
+        "command": [
+          "node",
+          "bin/configure.js",
+          "--uninstall",
+          "--reload"
+        ]
+      },
+      {
+        "id": "whois",
+        "title": "Diagnose: read-only global pane view",
+        "description": "Read-only global pane view (plugin-owned panes; Interrumpido is diagnostic-only, the sidebar is unchanged). Never writes state.",
+        "platforms": [
+          "linux"
+        ],
+        "command": [
+          "node",
+          "bin/gentle-whois.js"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "on": "pane.agent_detected",
+        "command": [
+          "node",
+          "bin/gentle-status.js",
+          "--refresh"
+        ]
+      },
+      {
+        "on": "pane.agent_status_changed",
+        "command": [
+          "node",
+          "bin/gentle-status.js",
+          "--refresh"
+        ]
+      },
+      {
+        "on": "pane.closed",
+        "command": [
+          "node",
+          "bin/gentle-status.js",
+          "--refresh"
+        ]
+      },
+      {
+        "on": "pane.exited",
+        "command": [
+          "node",
+          "bin/gentle-status.js",
+          "--refresh"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "jonasotoaguilar",
+      "repo": "herdr-gentle-shell",
+      "subdir": "herdr-plugin",
+      "resolved_commit": "e5eb37a3654d2af9c3eb30162b41579e985f9bb5",
+      "managed_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-gentle-shell-1ac7b4ec92f6/2167240-0/checkout",
+      "installed_unix_ms": 1796266163871
+    }
+  },
+  {
+    "plugin_id": "herdr-splits",
+    "name": "Herdr Splits",
+    "version": "0.5.4",
+    "min_herdr_version": "0.7.0",
+    "description": "Seamless navigation and resizing between Herdr panes and Neovim splits",
+    "manifest_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-splits-d880c4924f2b/2193170-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-splits-d880c4924f2b/2193170-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos"
+    ],
+    "actions": [
+      {
+        "id": "nav-down",
+        "title": "Navigate down (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-nav.sh",
+          "down"
+        ]
+      },
+      {
+        "id": "nav-left",
+        "title": "Navigate left (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-nav.sh",
+          "left"
+        ]
+      },
+      {
+        "id": "nav-right",
+        "title": "Navigate right (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-nav.sh",
+          "right"
+        ]
+      },
+      {
+        "id": "nav-up",
+        "title": "Navigate up (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-nav.sh",
+          "up"
+        ]
+      },
+      {
+        "id": "resize-down",
+        "title": "Resize down (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-resize.sh",
+          "down"
+        ]
+      },
+      {
+        "id": "resize-left",
+        "title": "Resize left (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-resize.sh",
+          "left"
+        ]
+      },
+      {
+        "id": "resize-right",
+        "title": "Resize right (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-resize.sh",
+          "right"
+        ]
+      },
+      {
+        "id": "resize-up",
+        "title": "Resize up (Neovim/Herder)",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "/bin/sh",
+          "scripts/herdr-resize.sh",
+          "up"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "lmilojevicc",
+      "repo": "herdr-splits.nvim",
+      "resolved_commit": "4556fc0e7d4895fd8c86a1727dd9104c39e6e7d4",
+      "managed_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/herdr-splits-d880c4924f2b/2193170-0/checkout",
+      "installed_unix_ms": 1796266796755
+    }
+  },
+  {
+    "plugin_id": "pradyb.which-key",
+    "name": "Which Key",
+    "version": "0.3.0",
+    "min_herdr_version": "0.7.4",
+    "description": "Neovim-style which-key popup: press a leader, see the next keys, run herdr actions",
+    "manifest_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/pradyb.which-key-1d18e0f47280/2156594-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/pradyb.which-key-1d18e0f47280/2156594-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "actions": [
+      {
+        "id": "open",
+        "title": "Open which-key menu",
+        "contexts": [
+          "global"
+        ],
+        "command": [
+          "python3",
+          "launch.py"
+        ]
+      }
+    ],
+    "panes": [
+      {
+        "id": "menu",
+        "title": "Which Key",
+        "placement": "popup",
+        "width": "70%",
+        "height": 16,
+        "command": [
+          "python3",
+          "whichkey.py"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "pradyb",
+      "repo": "herdr-which-key",
+      "resolved_commit": "cd760c7d03a32dc2f8cfa40eaab3cc9beeac116b",
+      "managed_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/pradyb.which-key-1d18e0f47280/2156594-0/checkout",
+      "installed_unix_ms": 1796265896090
+    }
+  },
+  {
+    "plugin_id": "ray.plugin-manager",
+    "name": "Plugin Manager",
+    "version": "0.6.0",
+    "min_herdr_version": "0.7.4",
+    "description": "Manage herdr plugins from a popup: list, install, update, enable/disable, uninstall, browse the marketplace, open repo in browser, edit plugins.json",
+    "manifest_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/ray.plugin-manager-75f462e8e1d0/2143429-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/ray.plugin-manager-75f462e8e1d0/2143429-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "actions": [
+      {
+        "id": "open",
+        "title": "Open plugin manager",
+        "contexts": [
+          "workspace"
+        ],
+        "platforms": [
+          "macos",
+          "linux"
+        ],
+        "command": [
+          "bash",
+          "-c",
+          "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin ray.plugin-manager --entrypoint manager --placement popup --focus"
+        ]
+      },
+      {
+        "id": "open-windows",
+        "title": "Open plugin manager (Windows)",
+        "contexts": [
+          "workspace"
+        ],
+        "platforms": [
+          "windows"
+        ],
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "& \"$env:HERDR_PLUGIN_ROOT/bin/windows.ps1\" open"
+        ]
+      }
+    ],
+    "panes": [
+      {
+        "id": "manager",
+        "title": "Plugin Manager",
+        "platforms": [
+          "macos",
+          "linux"
+        ],
+        "placement": "popup",
+        "width": 82,
+        "height": 28,
+        "command": [
+          "bash",
+          "-c",
+          "exec bash \"$HERDR_PLUGIN_ROOT/bin/manager.sh\""
+        ]
+      },
+      {
+        "id": "manager-windows",
+        "title": "Plugin Manager",
+        "platforms": [
+          "windows"
+        ],
+        "placement": "popup",
+        "width": 82,
+        "height": 28,
+        "command": [
+          "powershell.exe",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "& \"$env:HERDR_PLUGIN_ROOT/bin/windows.ps1\" manager"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "speardragon",
+      "repo": "herdr-plugin-manager",
+      "resolved_commit": "8ed222ab7efe735b3ef5e037e7ee81d6d7650e4e",
+      "managed_path": "/home/th3g3ntl3man/.config/herdr/plugins/github-installations/ray.plugin-manager-75f462e8e1d0/2143429-0/checkout",
+      "installed_unix_ms": 1796265539517
+    }
+  }
+]
