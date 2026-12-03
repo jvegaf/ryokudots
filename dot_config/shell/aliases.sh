@@ -1,0 +1,158 @@
+# Enable aliases to be sudo’ed
+alias sudo='sudo '
+
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias ls="eza -lh --group-directories-first --icons=auto"
+alias l="ls"
+alias ll="ls -a"
+alias lt='eza --tree --level=2 --long --icons --git'
+alias llt='lt -a'
+alias ff='fzf --preview '\''bat --style=numbers --color=always {}'\'''
+alias ~="cd ~"
+alias cdc="cd ~/Code"
+alias doc="cd ~/Documents"
+alias dw="cd ~/Downloads"
+alias dt="cd ~/Desktop"
+alias du="du -hd 1"
+alias dots='cd $DOTFILES_PATH'
+alias nvcfg="cd ~/.config/nvim"
+alias vimcfg="vim ~/.vimrc"
+alias r="ranger"
+alias mx="tmux"
+alias edalias='nvim ~/.config/shell/aliases.sh'
+alias myscripts='cd $HOME/.local/bin'
+alias dfscripts='cd $DOTFILES_PATH/scripts/install/'
+# alias alscripts="cd $DOTFILES_PATH/os/linux/packages/arch"
+alias run="./run"
+alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
+alias open='xdg-open'
+alias zj='zellij'
+alias oc='sh $HOME/.gentle-ai/bin/opencode'
+alias occfg='$HOME/.config/opencode'
+
+# Security
+alias checkrootkits="sudo rkhunter --update; sudo rkhunter --propupd; sudo rkhunter --check"
+alias checkvirus="clamscan --recursive=yes --infected /home"
+alias updateantivirus="sudo freshclam"
+
+# Git
+alias g="lazygit"
+alias gaa="git add -A"
+alias gb="git branch"
+alias gba="git branch --all"
+alias gcl="git clone"
+alias gca="git add --all && git commit --amend --no-edit"
+alias gcm="git commit -m"
+alias gco="git checkout"
+alias gst="git status -sb"
+alias gf="git fetch --all -p"
+alias gps="git push"
+alias gpsf="git push --force"
+alias gpl="git pull --rebase --autostash"
+alias gsw="git switch"
+
+#Herdr
+alias hr='herdr'
+alias hrr='herdr server reload-config'
+alias hrcfg='nvim ~/.config/herdr/config.toml'
+
+# Gentle
+alias gs='gentle-shell'
+alias gsupg='gentle-shell upgrade --channel main'
+
+alias grc="gh repo clone"
+alias grs="gh repo view --web"
+
+# Arch
+alias paru="paru --bottomup"
+alias yau="yay -Syyu"
+alias pau="sudo pacman -Syyu"
+alias mirrors-rank="sudo reflector --verbose --latest 5 --country 'Sweden' --age 6 --sort rate --save /etc/pacman.d/mirrorlist"
+alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
+alias pacdel='sudo pacman -Rns'
+alias yai='yay -Si'
+
+# WebDev
+alias nom='npm'
+alias nim='npm'
+
+alias ns='npm start'
+alias ys='yarn start'
+alias yd='yarn dev'
+alias ydt='yarn tauri dev'
+
+# Utils
+alias rmd='rm -rf'
+alias v='nvim'
+alias b='bat'
+alias k='kill -9'
+alias grep='grep --color=auto'
+# alias idea='intellij-idea-ultimate-edition'
+alias idea='intellij-idea-ultimate'
+alias i.='(idea $PWD &>/dev/null &)'
+alias c.='(code $PWD &>/dev/null &)'
+alias cin='(code-insiders $PWD &>/dev/null &)'
+alias v.='(nvim $PWD &>/dev/null &)'
+alias o.='($FILE_BROWSER $PWD &>/dev/null &)'
+alias py='python'
+alias py3='python3'
+alias ffet='fastfetch'
+alias i3cfg='nvim $HOME/.config/i3/config'
+alias swcfg='nvim $HOME/.config/sway/config.d/application_defaults'
+alias hycfg='nvim $HOME/.config/hypr/hyprland.lua'
+alias nicfg='nvim $HOME/.config/niri/config.kdl'
+alias niwin='niri msg windows'
+alias hywin='pretty_clients'
+alias kicfg='nvim $HOME/.config/kitty/kitty.conf'
+alias mngcfg='nvim $HOME/.config/mango/'
+alias mngclients='mngClients'
+alias mnglayer='mmsg get last_open_surface'
+alias ghscfg='nvim $HOME/.config/ghostty/config'
+alias bt='btop'
+
+alias nvdprf='nvidia-settings -a "[gpu:0]/GpuPowerMizerMode=2"'
+alias ip='ip -color'
+alias darkmode='gsettings set org.gnome.desktop.interface color-scheme prefer-dark'
+
+# Get the error messages from journalctl
+alias jctl="journalctl -p 3 -xb"
+
+alias perfmode='dot system cpumode performance'
+alias savemode='dot system cpumode powersave'
+alias schedmode='dot system cpumode schedutil'
+alias currmode='dot system cpumode current'
+
+alias sysd='sudo systemd-manager-tui'
+alias wh='whatsapp-tui'
+
+#VPN
+# alias vpnup='sudo wg-quick up wg0'
+# alias vpndown='sudo wg-quick down wg0'
+# alias vpnstatus='sudo systemctl status wg-quick@wg0'
+alias vpnup='dot system vpn up'
+alias vpndown='dot system vpn down'
+alias vpnstatus='sudo systemctl status wg-quick@wg0'
+# status vpn tunnel sudo wg
+
+## UV
+alias pyini='uv init'
+alias ppi='uv add'
+alias ppir='uv add -r requirements.txt'
+alias ppsync='uv sync'
+alias ppur='uv pip uninstall -r requirements.txt'
+alias ppf='uv pip freeze'
+alias ppfr='uv pip freeze > requirements.txt'
+alias pva='source ./.venv/bin/activate'
+alias pvd='deactivate' # Deactivate python environment
+
+alias dku='docker compose up -d'
+alias dkps='docker ps'
+alias dkd='docker compose down'
+alias lzd='lazydocker'
+
+alias cza='chezmoi add'
+alias czd='chezmoi cd'
+alias czm='chezmoi managed'
+# vim: ft=sh

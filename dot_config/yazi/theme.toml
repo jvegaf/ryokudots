@@ -1,0 +1,91 @@
+# Ryoku palette for yazi. Rendered by the theme daemon; do not edit.
+#
+# yazi reads theme.toml beside yazi.toml. Ryoku ships only yazi.toml, so this
+# file is the daemon's alone and clobbers nothing you wrote.
+
+[mgr]
+cwd = { fg = "#bec6dc" }
+
+hovered = { fg = "#d8e2ff", bg = "#2a4678" }
+preview_hovered = { underline = true }
+
+find_keyword = { fg = "#debcdf", bold = true }
+find_position = { fg = "#bec6dc", bold = true }
+
+marker_copied = { fg = "#debcdf", bg = "#debcdf" }
+marker_cut = { fg = "#ffb4ab", bg = "#ffb4ab" }
+marker_marked = { fg = "#bec6dc", bg = "#bec6dc" }
+marker_selected = { fg = "#acc7ff", bg = "#acc7ff" }
+
+tab_active = { fg = "#0f2f60", bg = "#acc7ff" }
+tab_inactive = { fg = "#c4c6d0", bg = "#1e2025" }
+
+border_symbol = "│"
+border_style = { fg = "#44474f" }
+
+[mode]
+normal_main = { fg = "#0f2f60", bg = "#acc7ff", bold = true }
+normal_alt = { fg = "#acc7ff", bg = "#1e2025" }
+select_main = { fg = "#402844", bg = "#debcdf", bold = true }
+select_alt = { fg = "#debcdf", bg = "#1e2025" }
+unset_main = { fg = "#690005", bg = "#ffb4ab", bold = true }
+unset_alt = { fg = "#ffb4ab", bg = "#1e2025" }
+
+[status]
+progress_label = { fg = "#e2e2e9", bold = true }
+progress_normal = { fg = "#acc7ff", bg = "#1e2025" }
+progress_error = { fg = "#ffb4ab", bg = "#1e2025" }
+
+[input]
+border = { fg = "#acc7ff" }
+title = {}
+value = {}
+selected = { reversed = true }
+
+[pick]
+border = { fg = "#acc7ff" }
+active = { fg = "#debcdf", bold = true }
+inactive = {}
+
+[cmp]
+border = { fg = "#acc7ff" }
+active = { fg = "#debcdf", bold = true }
+inactive = {}
+
+[tasks]
+border = { fg = "#acc7ff" }
+title = {}
+hovered = { fg = "#debcdf", underline = true }
+
+[which]
+mask = { bg = "#1e2025" }
+cand = { fg = "#bec6dc" }
+rest = { fg = "#c4c6d0" }
+desc = { fg = "#debcdf" }
+separator = "  "
+separator_style = { fg = "#8e9099" }
+
+[help]
+on = { fg = "#bec6dc" }
+run = { fg = "#debcdf" }
+hovered = { reversed = true, bold = true }
+footer = { fg = "#e2e2e9", bg = "#1e2025" }
+
+[notify]
+title_info = { fg = "#acc7ff" }
+title_warn = { fg = "#debcdf" }
+title_error = { fg = "#ffb4ab" }
+
+# the file list itself: dirs and file kinds carry the palette so yazi matches
+# kitty's ANSI colours (base16), not yazi's built-in defaults. First match wins,
+# so the "*" fallback stays last.
+[filetype]
+rules = [
+	{ mime = "image/*", fg = "#debcdf" },
+	{ mime = "{audio,video}/*", fg = "#acc7ff" },
+	{ mime = "application/{zip,gzip,x-tar,x-bzip2,x-7z-compressed,x-rar,vnd.rar,x-xz,zstd}", fg = "#acc7ff" },
+	{ url = "*", is = "orphan", fg = "#ffb4ab" },
+	{ url = "*", is = "exec", fg = "#debcdf" },
+	{ url = "*/", fg = "#bec6dc", bold = true },
+	{ url = "*", fg = "#e2e2e9" },
+]

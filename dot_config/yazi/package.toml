@@ -1,0 +1,47 @@
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "97fc4fe"
+hash = "17ebde15c4349f90aedbc45984b98db2"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "97fc4fe"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
+
+[[plugin.deps]]
+use = "DreamMaoMao/searchjump"
+rev = "8a1a785"
+hash = "36bf4d772125a51af4ef440c06820e32"
+
+[[plugin.deps]]
+use = "Rolv-Apneseth/starship"
+rev = "ea92cf4"
+hash = "9776f378459072b6c2875eae5addc49d"
+
+[[plugin.deps]]
+use = "ndtoan96/ouch"
+rev = "596b666"
+hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
+
+[[plugin.deps]]
+use = "dedukun/relative-motions"
+rev = "a603d9e"
+hash = "e02a788e5b8ae0fb47fd0193dda589cc"
+
+[[plugin.deps]]
+use = "Shallow-Seek/modif"
+rev = "47956f9"
+hash = "84737c862c37578d36c8207b80806f04"
+
+[[plugin.deps]]
+use = "ruudjhuu/f3d-preview"
+rev = "33ce345"
+hash = "5368a9f95ebeb613d9a2614d594a185c"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:zoom"
+rev = "97fc4fe"
+hash = "558bbb58e3dd36d488280a8f10e7b904"
+
+[flavor]
+deps = []
